@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027 Archive Portal Launching Soon — HeritageVault</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="../src/styles/main.css" />
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main>
+    <section class="subpage-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a><span>/</span><span>Coming Soon</span></nav>
+        <span class="eyebrow">Scheduled System Upgrade · Q1 2027</span>
+        <h1 class="subpage-hero-title">IIIF 3D Epigraphy Viewer In Preparation</h1>
+        <p class="subpage-hero-lead">We are migrating 14,500+ archival plates and E57 laser scans to our next-generation interactive portal.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container mission-grid">
+        <div>
+          <span class="eyebrow">Launch Notification</span>
+          <h2 class="section-title" style="margin-bottom: 1rem;">Request Early Scholar Access</h2>
+          <p class="mission-body">Register your institutional email below to receive credentials as soon as the 3D Epigraphy &amp; Multispectral Viewer opens for beta testing.</p>
+          <form data-validate="true" data-success-msg="Thank you! Your email is registered for early access to the 2027 HeritageVault IIIF Portal." novalidate style="display: grid; gap: 0.9rem; max-width: 440px;">
+            <div>
+              <input type="email" name="email" class="hv-input" placeholder="scholar@university.edu" required />
+              <div class="field-error">Please enter a valid email address.</div>
+            </div>
+            <button type="submit" class="btn btn-primary" style="justify-self: start;">Notify Me at Launch</button>
+            <div class="form-success-banner" role="status"></div>
+          </form>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card"><div class="stat-value">14.5k</div><div class="stat-label">TIFF Plates Migrating</div></div>
+          <div class="stat-card"><div class="stat-value">320</div><div class="stat-label">E57 3D Meshes</div></div>
+          <div class="stat-card"><div class="stat-value">99.9%</div><div class="stat-label">Checksum Integrity</div></div>
+          <div class="stat-card"><div class="stat-value">Q1 '27</div><div class="stat-label">Public Release</div></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script src="../src/scripts/navbar.js"></script>
+  <script src="../src/scripts/form-validation.js"></script>
+</body>
+</html>

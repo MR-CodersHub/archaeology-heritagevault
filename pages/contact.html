@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact &amp; Guided-Visit Enquiries — HeritageVault</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="../src/styles/main.css" />
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main>
+    <!-- Section 1: Hero -->
+    <section class="subpage-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a><span>/</span><span>Contact</span></nav>
+        <span class="eyebrow">01 / Curatorial &amp; Field Desk</span>
+        <h1 class="subpage-hero-title">Research Collaborations &amp; Guided Visits</h1>
+        <p class="subpage-hero-lead">Connect with our Rome headquarters for institutional partnerships, archival access, and scholar-led monument tours.</p>
+      </div>
+    </section>
+
+    <!-- Section 2: Form & Contact Info -->
+    <section class="section">
+      <div class="container mission-grid">
+        <div>
+          <span class="eyebrow">02 / Enquiry Form</span>
+          <h2 class="section-title" style="margin-bottom: 1.5rem;">Send a Direct Enquiry</h2>
+
+          <form id="contactEnquiryForm" data-validate="true" data-success-msg="Thank you! Your enquiry has been received by HeritageVault. A curatorial coordinator will respond within 2 business days." novalidate style="display: grid; gap: 1.15rem;">
+            <div>
+              <label for="fullName" style="display: block; font-size: 0.82rem; font-weight: 600; margin-bottom: 0.4rem;">Full Name *</label>
+              <input type="text" id="fullName" name="fullName" class="hv-input" placeholder="Dr. Elena Vance" minlength="2" required />
+              <div class="field-error">Please enter your full name (at least 2 characters).</div>
+            </div>
+
+            <div>
+              <label for="email" style="display: block; font-size: 0.82rem; font-weight: 600; margin-bottom: 0.4rem;">Institutional or Personal Email *</label>
+              <input type="email" id="email" name="email" class="hv-input" placeholder="name@institution.org" required />
+              <div class="field-error">Please enter a valid email address.</div>
+            </div>
+
+            <div>
+              <label for="enquiryType" style="display: block; font-size: 0.82rem; font-weight: 600; margin-bottom: 0.4rem;">Enquiry Category *</label>
+              <select id="enquiryType" name="enquiryType" class="hv-select" required>
+                <option value="">Select an enquiry type...</option>
+                <option value="research">Research Collaboration / Excavation</option>
+                <option value="archive">Digital Archive / IIIF Access</option>
+                <option value="visit">Guided Heritage Site Visit</option>
+                <option value="conservation">Conservation Lab Assessment</option>
+              </select>
+              <div class="field-error">Please select an enquiry category.</div>
+            </div>
+
+            <div>
+              <label for="message" style="display: block; font-size: 0.82rem; font-weight: 600; margin-bottom: 0.4rem;">Project or Visit Details *</label>
+              <textarea id="message" name="message" rows="4" class="hv-textarea" placeholder="Describe your research scope, site location, or preferred visit dates..." minlength="15" required></textarea>
+              <div class="field-error">Please provide at least 15 characters of detail.</div>
+            </div>
+
+            <div>
+              <label style="display: flex; align-items: flex-start; gap: 0.6rem; font-size: 0.84rem; color: var(--text-secondary);">
+                <input type="checkbox" name="consent" required style="margin-top: 0.25rem;" />
+                <span>I agree to the <a href="Privacy-policy.html" style="color: var(--accent-terracotta); text-decoration: underline;">Privacy Policy</a> for curatorial correspondence.</span>
+              </label>
+              <div class="field-error">You must agree before submitting.</div>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="justify-self: start;">Submit Enquiry</button>
+            <div class="form-success-banner" role="status"></div>
+          </form>
+        </div>
+
+        <div style="display: grid; gap: 1.25rem;">
+          <div class="stat-card">
+            <span class="eyebrow">03 / Headquarters</span>
+            <h3 class="site-title">Rome Conservation Institute</h3>
+            <p class="site-desc" style="margin-bottom: 0.5rem;">Via della Conservazione 18, 00184 Roma RM, Italy</p>
+            <p class="dispatch-code">41°53′25″N · 12°29′32″E</p>
+          </div>
+          <div class="stat-card">
+            <span class="eyebrow">Support &amp; Desk</span>
+            <h3 class="site-title">Direct Channels</h3>
+            <p class="site-desc" style="margin-bottom: 0.35rem;"><strong>Research:</strong> research@heritagevault.org</p>
+            <p class="site-desc" style="margin-bottom: 0.35rem;"><strong>Guided Visits:</strong> visits@heritagevault.org</p>
+            <p class="site-desc"><strong>Telephone:</strong> +39 06 555 0148 (Tue–Sun, 09:00–17:00 CET)</p>
+          </div>
+          <div class="stat-card">
+            <span class="eyebrow">04 / Map Location</span>
+            <h3 class="site-title">Campus &amp; Archive Access</h3>
+            <p class="site-desc">Located 400m east of the Oppian Hill Archaeological Park. Step-free scholar entrance via Cortile Nord; Metro B Colosseo stop (6 min walk).</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Visiting Hours & FAQ Link -->
+    <section class="section section-sand">
+      <div class="container">
+        <div class="section-header">
+          <div><span class="eyebrow">05 / Visiting Hours</span><h2 class="section-title">Archive &amp; Lab Schedule</h2></div>
+          <a href="FAQ.html" class="btn btn-outline">Read Visitor FAQs</a>
+        </div>
+        <div class="sites-grid">
+          <article class="stat-card"><h3 class="site-title">Reading Room</h3><p class="site-desc">Tuesday–Saturday · 09:30–17:30 CET · Accredited researchers &amp; students.</p></article>
+          <article class="stat-card"><h3 class="site-title">Conservation Walk-Throughs</h3><p class="site-desc">Thursdays &amp; Sundays · 11:00 &amp; 15:00 CET · Max 12 guests per group.</p></article>
+          <article class="stat-card"><h3 class="site-title">Field Season Liaison</h3><p class="site-desc">Monday–Friday · Remote briefings for international excavation partners.</p></article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script src="../src/scripts/navbar.js"></script>
+  <script src="../src/scripts/form-validation.js"></script>
+</body>
+</html>

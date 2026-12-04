@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Conservation &amp; Research Services — HeritageVault</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="../src/styles/main.css" />
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main>
+    <!-- Section 1: Hero -->
+    <section class="subpage-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a><span>/</span><span>Services</span></nav>
+        <span class="eyebrow">01 / Capabilities</span>
+        <h1 class="subpage-hero-title">Archaeological &amp; Conservation Services</h1>
+        <p class="subpage-hero-lead">Select any discipline below to view full technical protocols, FAQs, and institutional pricing tiers.</p>
+      </div>
+    </section>
+
+    <!-- Section 2: Services Grid -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div><span class="eyebrow">02 / Service Directory</span><h2 class="section-title">Six Specialized Units</h2></div>
+          <a href="pricing.html" class="btn btn-outline">View Full Pricing Matrix</a>
+        </div>
+        <div class="sites-grid" id="servicesDirectoryGrid"></div>
+      </div>
+    </section>
+
+    <!-- Section 3: Standards & Ethics -->
+    <section class="section section-sand">
+      <div class="container conservation-split">
+        <figure class="conservation-image"><img src="../assets/images/conservation-lab.jpg" alt="Conservation laboratory workbench" /></figure>
+        <div>
+          <span class="eyebrow">03 / Quality &amp; Ethics</span>
+          <h2 class="section-title" style="margin-bottom: 1rem;">Charter-Compliant Stewardship</h2>
+          <p class="mission-body">All laboratory and field interventions adhere strictly to ICOMOS Venice Charter and E.C.C.O. professional guidelines, ensuring full documentation and material reversibility.</p>
+          <a href="FAQ.html" class="btn btn-primary">Read Technical FAQs</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Institutional Support -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div><span class="eyebrow">04 / Engagement Process</span><h2 class="section-title">How Campaigns Are Commissioned</h2></div>
+        </div>
+        <div class="sites-grid">
+          <article class="stat-card"><div class="stat-value">01</div><h3 class="site-title">Site Diagnostic</h3><p class="site-desc">Non-invasive condition survey, petrography, or GPR baseline.</p></article>
+          <article class="stat-card"><div class="stat-value">02</div><h3 class="site-title">Permit &amp; Protocol</h3><p class="site-desc">Ministry permit dossier and reversible material specification.</p></article>
+          <article class="stat-card"><div class="stat-value">03</div><h3 class="site-title">Execution &amp; Vault</h3><p class="site-desc">Field intervention plus permanent IIIF/E57 digital twin delivery.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: CTA -->
+    <section class="cta-band">
+      <div class="container cta-grid">
+        <div>
+          <span class="eyebrow" style="color: var(--accent-gold-soft);">05 / Custom Proposals</span>
+          <h2 class="cta-title">Need a Multi-Disciplinary Field Team?</h2>
+          <p class="cta-text">Contact our Rome curatorial office for tailored multi-season excavation and conservation budgets.</p>
+          <a href="contact.html" class="btn btn-light">Request Proposal</a>
+        </div>
+        <div class="enquiry-cards">
+          <div class="enquiry-box"><h3>Direct Desk</h3><p>research@heritagevault.org · +39 06 555 0148</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script src="../src/scripts/navbar.js"></script>
+  <script src="../src/scripts/data.js"></script>
+  <script src="../src/scripts/services-list.js"></script>
+</body>
+</html>

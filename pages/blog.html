@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Research Publications &amp; Field Journal — HeritageVault</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="../src/styles/main.css" />
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main>
+    <!-- Section 1: Hero -->
+    <section class="subpage-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a><span>/</span><span>Publications</span></nav>
+        <span class="eyebrow">01 / Research Journal</span>
+        <h1 class="subpage-hero-title">Historical Studies &amp; Field Dispatches</h1>
+        <p class="subpage-hero-lead">Peer-reviewed conservation monographs, stratigraphic excavation notes, and digital epigraphy discoveries.</p>
+      </div>
+    </section>
+
+    <!-- Section 2: Search & Category Filter Controls -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header" style="flex-wrap: wrap;">
+          <div style="display: flex; flex-wrap: wrap; gap: 0.6rem;">
+            <button type="button" class="btn btn-outline blog-filter-btn is-active" data-category="all" style="border-color: var(--accent-terracotta); color: var(--accent-terracotta);">All Studies</button>
+            <button type="button" class="btn btn-outline blog-filter-btn" data-category="Conservation">Conservation</button>
+            <button type="button" class="btn btn-outline blog-filter-btn" data-category="Excavations">Excavations</button>
+            <button type="button" class="btn btn-outline blog-filter-btn" data-category="Digital Archives">Digital Archives</button>
+          </div>
+          <div style="min-width: 260px; flex: 0 1 340px;">
+            <label for="blogSearchInput" class="sr-only">Search publications</label>
+            <input type="search" id="blogSearchInput" class="hv-input" placeholder="Search by title, author, or keyword..." />
+          </div>
+        </div>
+
+        <!-- Section 3: Dynamic Articles Grid -->
+        <div class="sites-grid" id="blogGrid"></div>
+        <p id="blogEmptyState" style="display: none; text-align: center; padding: 3rem 1rem; color: var(--text-muted);">
+          No publications matched your search query. Try clearing the filter or searching another keyword.
+        </p>
+      </div>
+    </section>
+
+    <!-- Section 4: Editorial Standards -->
+    <section class="section section-sand">
+      <div class="container mission-grid">
+        <div>
+          <span class="eyebrow">04 / Peer Review</span>
+          <h2 class="section-title" style="margin-bottom: 1rem;">Open-Access Scholarship Policy</h2>
+          <p class="mission-body">All HeritageVault field reports and conservation monographs are published under Creative Commons CC BY-NC-SA 4.0 with persistent DOIs and downloadable dataset appendices.</p>
+        </div>
+        <div class="stat-card">
+          <span class="eyebrow">Monograph Alerts</span>
+          <h3 class="site-title" style="margin-bottom: 0.5rem;">Subscribe to New Releases</h3>
+          <form data-validate="true" data-success-msg="Subscribed! You will receive quarterly HeritageVault monograph digests.">
+            <div style="margin-bottom: 0.75rem;">
+              <input type="email" name="email" class="hv-input" placeholder="researcher@institution.edu" required />
+              <div class="field-error">Please enter a valid email address.</div>
+            </div>
+            <button type="submit" class="btn btn-primary">Subscribe</button>
+            <div class="form-success-banner" role="status"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: CTA -->
+    <section class="cta-band">
+      <div class="container cta-grid">
+        <div>
+          <span class="eyebrow" style="color: var(--accent-gold-soft);">05 / Call for Papers</span>
+          <h2 class="cta-title">Submit a Conservation Case Study</h2>
+          <p class="cta-text">We invite guest contributions from field archaeologists, epigraphers, and heritage chemists.</p>
+          <a href="contact.html" class="btn btn-light">Contact Editorial Board</a>
+        </div>
+        <div class="enquiry-cards">
+          <div class="enquiry-box"><h3>Journal Desk</h3><p>publications@heritagevault.org · ISSN 2784-9910</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script src="../src/scripts/navbar.js"></script>
+  <script src="../src/scripts/data.js"></script>
+  <script src="../src/scripts/blog.js"></script>
+  <script src="../src/scripts/form-validation.js"></script>
+</body>
+</html>

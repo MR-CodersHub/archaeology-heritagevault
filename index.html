@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HeritageVault — Archaeological Research &amp; Heritage Preservation</title>
+  <meta
+    name="description"
+    content="HeritageVault is an archaeological research and heritage preservation organization safeguarding historical monuments, active excavations, digital archives, and conservation science."
+  />
+
+  <!-- Google Fonts: Geometric Sans + Editorial Serif + Archival Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="src/styles/main.css" />
+</head>
+<body>
+  <!-- =====================================================================
+       Top Navigation Bar
+       ===================================================================== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-mark" aria-label="HeritageVault Home">
+        <span class="brand-grid" aria-hidden="true">
+          <span>HE</span><span>RI</span>
+          <span>VA</span><span>LT</span>
+        </span>
+        <span class="brand-wordmark">
+          <span class="brand-name">HeritageVault</span>
+          <span class="brand-sub">Archaeology &amp; Conservation</span>
+        </span>
+      </a>
+
+      <nav class="primary-nav" id="primaryNav" aria-label="Primary Navigation">
+        <div class="nav-item">
+          <a href="index.html" class="nav-link is-active">Home</a>
+        </div>
+        <div class="nav-item">
+          <a href="#about" class="nav-link">About</a>
+        </div>
+        <div class="nav-item">
+          <a href="#heritage-sites" class="nav-link">
+            Heritage Sites
+            <svg class="nav-chevron" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <path d="M2.5 4.5L6 8l3.5-3.5" />
+            </svg>
+          </a>
+          <div class="nav-dropdown" role="menu">
+            <a href="pages/heritage-sites.html#monuments" role="menuitem">Classical Monuments</a>
+            <a href="pages/heritage-sites.html#sacred-precincts" role="menuitem">Sacred Precincts</a>
+            <a href="pages/heritage-sites.html#reserves" role="menuitem">Protected Archaeological Parks</a>
+          </div>
+        </div>
+        <div class="nav-item">
+          <a href="#excavations" class="nav-link">Excavations</a>
+        </div>
+        <div class="nav-item">
+          <a href="#digital-archives" class="nav-link">
+            Digital Archives
+            <svg class="nav-chevron" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <path d="M2.5 4.5L6 8l3.5-3.5" />
+            </svg>
+          </a>
+          <div class="nav-dropdown" role="menu">
+            <a href="pages/digital-archives.html#photographs" role="menuitem">Historical Photographs</a>
+            <a href="pages/digital-archives.html#inscriptions" role="menuitem">Inscriptions &amp; Epigraphy</a>
+            <a href="pages/digital-archives.html#manuscripts" role="menuitem">Manuscripts &amp; Codices</a>
+            <a href="pages/digital-archives.html#artefacts" role="menuitem">Excavated Artefacts</a>
+          </div>
+        </div>
+        <div class="nav-item">
+          <a href="#conservation" class="nav-link">Conservation</a>
+        </div>
+        <div class="nav-item">
+          <a href="#publications" class="nav-link">Publications</a>
+        </div>
+        <div class="nav-item">
+          <a href="#contact" class="nav-link">Contact</a>
+        </div>
+      </nav>
+
+      <div class="header-actions">
+        <div class="lang-switcher" aria-label="Language selection">
+          <button type="button" class="lang-btn is-active" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="it">IT</button>
+          <button type="button" class="lang-btn" data-lang="fr">FR</button>
+        </div>
+
+        <button
+          type="button"
+          class="mobile-menu-toggle"
+          id="mobileMenuToggle"
+          aria-expanded="false"
+          aria-controls="primaryNav"
+          aria-label="Toggle navigation menu"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===================================================================
+         Hero Section (Reference Layout: Display Title Band + Monument Photo)
+         =================================================================== -->
+    <section class="hero" aria-label="Introduction">
+      <div class="hero-title-band">
+        <div class="container">
+          <h1 class="hero-display-title">HERITAGEVAULT</h1>
+        </div>
+      </div>
+
+      <div class="hero-media-wrap">
+        <img
+          src="assets/images/hero-monument.jpg"
+          alt="Sunlit ancient travertine limestone amphitheatre and classical Corinthian colonnade under a warm afternoon sky"
+          class="hero-photo"
+        />
+        <div class="hero-photo-scrim" aria-hidden="true"></div>
+
+        <!-- Circular Stamp Badge on the Right Boundary -->
+        <a href="#digital-archives" class="hero-stamp-badge" aria-label="Explore Digital Archives">
+          <svg class="stamp-ring" viewBox="0 0 120 120" aria-hidden="true">
+            <defs>
+              <path
+                id="stampCirclePath"
+                d="M 60, 60 m -44, 0 a 44,44 0 1,1 88,0 a 44,44 0 1,1 -88,0"
+              />
+            </defs>
+            <text>
+              <textPath href="#stampCirclePath">
+                EXPLORE ARCHIVES • GUIDED VISITS •
+              </textPath>
+            </text>
+          </svg>
+          <svg class="stamp-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M7 17L17 7M9 7h8v8" />
+          </svg>
+        </a>
+
+        <div class="container hero-overlay-copy">
+          <div class="hero-quote-block">
+            <p class="hero-editorial-subtitle">
+              Discover the enduring legacy of ancient civilizations, preserved through meticulous field research, archival stewardship, and living conservation.
+            </p>
+            <div class="hero-cta-row">
+              <a href="#heritage-sites" class="btn btn-light">Explore Heritage Sites</a>
+              <a href="#contact" class="btn btn-outline-light">Guided Visit Enquiry</a>
+            </div>
+          </div>
+
+          <div class="hero-bottom-bar">
+            <div class="follow-us">
+              <span class="follow-label">Follow us</span>
+              <div class="social-icons">
+                <a href="#contact" class="social-circle" aria-label="Instagram">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="2" y="2" width="20" height="20" rx="5" />
+                    <circle cx="12" cy="12" r="4" />
+                    <circle cx="17.5" cy="6.5" r="1" fill="currentColor" />
+                  </svg>
+                </a>
+                <a href="#contact" class="social-circle" aria-label="X (Twitter)">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                  </svg>
+                </a>
+                <a href="#contact" class="social-circle" aria-label="Facebook">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+
+            <div class="hero-coordinates">
+              SECTOR HV-01 · 41°53′25″N 12°29′32″E · TRAVERTINE SANCTUARY
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         About & Conservation Mission
+         =================================================================== -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">01 / About HeritageVault</span>
+            <h2 class="section-title">Custodians of Material Memory</h2>
+          </div>
+          <a href="pages/about.html" class="btn btn-outline">Our Conservation Mission</a>
+        </div>
+
+        <div class="mission-grid">
+          <div>
+            <p class="mission-statement">
+              HeritageVault unites <em>stratigraphic field archaeology</em>, non-invasive conservation science, and open digital archives to protect fragile monuments for future generations.
+            </p>
+            <p class="mission-body">
+              Founded by an international consortium of archaeologists, architectural conservators, and epigraphers, our organization coordinates active excavations, stabilizes weathered masonry and pigments, and publishes peer-reviewed historical studies alongside high-resolution archival records.
+            </p>
+            <a href="pages/about.html" class="btn btn-primary">Read Full Charter</a>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-value">42+</div>
+              <div class="stat-label">Protected Heritage Sites</div>
+              <div class="stat-meta">Across Mediterranean &amp; Near Eastern basins</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value">18</div>
+              <div class="stat-label">Active Field Excavations</div>
+              <div class="stat-meta">2026 seasonal stratigraphic campaigns</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value">14.5k</div>
+              <div class="stat-label">Digitized Archive Records</div>
+              <div class="stat-meta">Photographs, inscriptions &amp; manuscripts</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value">126</div>
+              <div class="stat-label">Published Monographs</div>
+              <div class="stat-meta">Open-access archaeological scholarship</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         Heritage Sites Showcase
+         =================================================================== -->
+    <section class="section section-sand" id="heritage-sites">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">02 / Heritage Sites</span>
+            <h2 class="section-title">Historical Monuments &amp; Locations</h2>
+          </div>
+          <a href="pages/heritage-sites.html" class="btn btn-outline">View All Sites</a>
+        </div>
+
+        <div class="sites-grid">
+          <article class="site-card">
+            <div class="site-media">
+              <img
+                src="assets/images/hero-monument.jpg"
+                alt="Flavian Travertine Amphitheatre arches in warm sunlight"
+              />
+              <span class="site-badge">UNESCO Protected</span>
+            </div>
+            <div class="site-body">
+              <div class="site-meta">1st Century CE · Sector HV-01</div>
+              <h3 class="site-title">Aurelian Travertine Amphitheatre</h3>
+              <p class="site-desc">
+                Three-tiered limestone arcade undergoing laser micro-cleaning and structural mortar consolidation along its eastern ambulatory.
+              </p>
+              <a href="pages/heritage-sites.html" class="site-link">
+                Explore Site Dossier
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M5 12h14M13 5l7 7-7 7" />
+                </svg>
+              </a>
+            </div>
+          </article>
+
+          <article class="site-card">
+            <div class="site-media">
+              <img
+                src="assets/images/excavation-field.jpg"
+                alt="Terraced coastal sanctuary excavation trenches and mosaic floor"
+              />
+              <span class="site-badge">Active Survey</span>
+            </div>
+            <div class="site-body">
+              <div class="site-meta">4th Century BCE · Sector HV-07</div>
+              <h3 class="site-title">Terraced Sanctuary of Cyrene</h3>
+              <p class="site-desc">
+                Limestone peristyle court and polychrome geometric mosaic pavement documented through photogrammetry and ground-penetrating radar.
+              </p>
+              <a href="pages/heritage-sites.html" class="site-link">
+                Explore Site Dossier
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M5 12h14M13 5l7 7-7 7" />
+                </svg>
+              </a>
+            </div>
+          </article>
+
+          <article class="site-card">
+            <div class="site-media">
+              <img
+                src="assets/images/conservation-lab.jpg"
+                alt="Carved sandstone relief undergoing restoration in studio"
+              />
+              <span class="site-badge">Climate Vault</span>
+            </div>
+            <div class="site-body">
+              <div class="site-meta">2nd Century CE · Sector HV-12</div>
+              <h3 class="site-title">Sabratha Painted Necropolis</h3>
+              <p class="site-desc">
+                Subterranean funerary chambers featuring mineral-pigment frescoes stabilized under strict micro-climatic humidity monitoring.
+              </p>
+              <a href="pages/heritage-sites.html" class="site-link">
+                Explore Site Dossier
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M5 12h14M13 5l7 7-7 7" />
+                </svg>
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         Ongoing Excavations & Field Research
+         =================================================================== -->
+    <section class="section" id="excavations">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">03 / Excavations</span>
+            <h2 class="section-title">Ongoing Discoveries &amp; Field Research</h2>
+          </div>
+          <a href="pages/excavations.html" class="btn btn-outline">Field Dispatches</a>
+        </div>
+
+        <div class="excavation-layout">
+          <figure class="excavation-feature-img">
+            <img
+              src="assets/images/excavation-field.jpg"
+              alt="Archaeologists documenting an exposed geometric mosaic in a terraced excavation trench"
+            />
+            <figcaption class="excavation-caption">
+              <strong>Season 2026 · Trench B-04:</strong> Exposing a Hellenistic courtyard mosaic and intact amphorae deposit.
+            </figcaption>
+          </figure>
+
+          <div class="dispatch-list">
+            <article class="dispatch-card">
+              <div class="dispatch-top">
+                <span class="dispatch-code">TRENCH B-04 · STRATUM III</span>
+                <span class="dispatch-status">In Progress</span>
+              </div>
+              <h3 class="dispatch-title">Hellenistic Courtyard Mosaic &amp; Drainage Cistern</h3>
+              <p class="dispatch-desc">
+                Fine tesserae border uncovered 1.4 meters below Roman paving, revealing trade seals from Rhodes and Alexandria.
+              </p>
+            </article>
+
+            <article class="dispatch-card">
+              <div class="dispatch-top">
+                <span class="dispatch-code">TRENCH E-11 · STRATUM V</span>
+                <span class="dispatch-status">Cataloguing</span>
+              </div>
+              <h3 class="dispatch-title">Epigraphic Stele &amp; Civic Decree Fragment</h3>
+              <p class="dispatch-desc">
+                Twenty-two lines of bilingual limestone inscription recording harbour maintenance tariffs and guild sponsorships.
+              </p>
+            </article>
+
+            <article class="dispatch-card">
+              <div class="dispatch-top">
+                <span class="dispatch-code">SECTOR N-02 · LiDAR SURVEY</span>
+                <span class="dispatch-status">Analysis</span>
+              </div>
+              <h3 class="dispatch-title">Subsurface Aqueduct &amp; Kiln Complex Mapping</h3>
+              <p class="dispatch-desc">
+                Multi-spectral drone survey traced 480 meters of terracotta water conduits feeding the lower artisan quarter.
+              </p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         Digital Archives (Dark Espresso Museum Band)
+         =================================================================== -->
+    <section class="section section-dark" id="digital-archives">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">04 / Digital Archives</span>
+            <h2 class="section-title">Photographs, Inscriptions, Manuscripts &amp; Artefacts</h2>
+          </div>
+          <a href="pages/digital-archives.html" class="btn btn-light">Open Full Repository</a>
+        </div>
+
+        <div class="archive-filters" role="tablist" aria-label="Filter archive items">
+          <button type="button" class="filter-pill is-active" data-filter="all">All Records</button>
+          <button type="button" class="filter-pill" data-filter="photograph">Photographs</button>
+          <button type="button" class="filter-pill" data-filter="inscription">Inscriptions</button>
+          <button type="button" class="filter-pill" data-filter="manuscript">Manuscripts</button>
+          <button type="button" class="filter-pill" data-filter="artefact">Artefacts</button>
+        </div>
+
+        <div class="archive-grid" id="archiveGrid">
+          <article class="archive-card" data-category="manuscript">
+            <div>
+              <div class="archive-id">HV-MS-0412</div>
+              <div class="archive-type">Manuscript</div>
+              <h3 class="archive-name">Palimpsest Codex of Agrigentum</h3>
+              <p class="archive-summary">
+                Vellum folio digitized under multispectral UV imaging, recovering erased astronomical tables beneath medieval liturgy.
+              </p>
+            </div>
+            <div class="archive-meta-row">
+              <span>c. 6th–9th C. CE</span>
+              <span>400 DPI TIFF</span>
+            </div>
+          </article>
+
+          <article class="archive-card" data-category="inscription">
+            <div>
+              <div class="archive-id">HV-EP-1189</div>
+              <div class="archive-type">Inscription</div>
+              <h3 class="archive-name">Dedicatory Limestone Architrave</h3>
+              <p class="archive-summary">
+                3D structured-light scan of monumental Latin dedication from the northern forum portico, complete with RTI lighting.
+              </p>
+            </div>
+            <div class="archive-meta-row">
+              <span>114 CE</span>
+              <span>3D Mesh + RTI</span>
+            </div>
+          </article>
+
+          <article class="archive-card" data-category="artefact">
+            <div>
+              <div class="archive-id">HV-AR-2094</div>
+              <div class="archive-type">Artefact</div>
+              <h3 class="archive-name">Patinated Bronze Fibula &amp; Oil Lamp</h3>
+              <p class="archive-summary">
+                Excavated domestic assemblage from Stratum III, X-ray fluorescence tested for copper-tin alloy provenance.
+              </p>
+            </div>
+            <div class="archive-meta-row">
+              <span>2nd C. BCE</span>
+              <span>XRF Verified</span>
+            </div>
+          </article>
+
+          <article class="archive-card" data-category="photograph">
+            <div>
+              <div class="archive-id">HV-PH-0073</div>
+              <div class="archive-type">Historical Photograph</div>
+              <h3 class="archive-name">1912 Glass-Plate Colonnade Survey</h3>
+              <p class="archive-summary">
+                Restored silver-gelatin plate documenting pre-anastylosis masonry conditions along the western sanctuary terrace.
+              </p>
+            </div>
+            <div class="archive-meta-row">
+              <span>1912 CE</span>
+              <span>Glass Negative</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         Conservation & Restoration
+         =================================================================== -->
+    <section class="section section-sand" id="conservation">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">05 / Conservation</span>
+            <h2 class="section-title">Restoration &amp; Preservation Science</h2>
+          </div>
+          <a href="pages/conservation.html" class="btn btn-outline">Conservation Protocols</a>
+        </div>
+
+        <div class="conservation-split">
+          <figure class="conservation-image">
+            <img
+              src="assets/images/conservation-lab.jpg"
+              alt="Conservator delicately cleaning an ancient carved sandstone relief in a sunlit restoration studio"
+            />
+          </figure>
+
+          <div>
+            <p class="section-lead">
+              Every intervention follows minimal-impact international charters—stabilizing original materials without erasing historical patina.
+            </p>
+            <div class="pillar-list">
+              <div class="pillar-item">
+                <span class="pillar-num">01</span>
+                <div>
+                  <h3>Stone Consolidation &amp; Desalination</h3>
+                  <p>Poultice desalination and nano-lime grouting to arrest flaking in porous travertine and sandstone reliefs.</p>
+                </div>
+              </div>
+              <div class="pillar-item">
+                <span class="pillar-num">02</span>
+                <div>
+                  <h3>Pigment &amp; Fresco Stabilization</h3>
+                  <p>Non-destructive Raman spectroscopy to identify mineral binders before micro-reattachment of painted plaster.</p>
+                </div>
+              </div>
+              <div class="pillar-item">
+                <span class="pillar-num">03</span>
+                <div>
+                  <h3>Preventive Climate Stewardship</h3>
+                  <p>Continuous relative-humidity telemetry and breathable protective shelters across exposed excavation zones.</p>
+                </div>
+              </div>
+            </div>
+            <a href="pages/conservation.html" class="btn btn-primary">Explore Lab Methods</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         Research Publications
+         =================================================================== -->
+    <section class="section" id="publications">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">06 / Research Publications</span>
+            <h2 class="section-title">Historical Studies &amp; Field Monographs</h2>
+          </div>
+          <a href="pages/publications.html" class="btn btn-outline">Browse Journal Index</a>
+        </div>
+
+        <div class="pub-list">
+          <article class="pub-row">
+            <div class="pub-year">2026</div>
+            <div>
+              <h3 class="pub-title">Mortar Provenance and Seismic Resilience in Flavian Travertine Arcades</h3>
+              <p class="pub-authors">Dr. Elena Vance, Prof. Marco Bellini · Journal of Heritage Conservation, Vol. 18</p>
+            </div>
+            <a href="pages/publications.html" class="btn btn-outline">Read Abstract</a>
+          </article>
+
+          <article class="pub-row">
+            <div class="pub-year">2025</div>
+            <div>
+              <h3 class="pub-title">Multispectral Recovery of Erased Epigraphy in Mediterranean Palimpsests</h3>
+              <p class="pub-authors">Dr. Tariq Al-Mansoor, Sofia Lindqvist · HeritageVault Monograph Series No. 42</p>
+            </div>
+            <a href="pages/publications.html" class="btn btn-outline">Read Abstract</a>
+          </article>
+
+          <article class="pub-row">
+            <div class="pub-year">2025</div>
+            <div>
+              <h3 class="pub-title">Hydraulic Engineering and Terracotta Conduits in the Lower Artisan Quarter</h3>
+              <p class="pub-authors">Dr. Lukas Weber · Annual Archaeological Field Reports, Issue 9</p>
+            </div>
+            <a href="pages/publications.html" class="btn btn-outline">Read Abstract</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         Contact: Research Collaborations & Guided-Visit Enquiries
+         =================================================================== -->
+    <section class="cta-band" id="contact">
+      <div class="container cta-grid">
+        <div>
+          <span class="eyebrow" style="color: var(--accent-gold-soft);">07 / Contact &amp; Enquiries</span>
+          <h2 class="cta-title">Research Collaborations &amp; Guided-Visit Enquiries</h2>
+          <p class="cta-text">
+            We welcome academic partnerships, archival access requests, and scholar-led guided visits to our active heritage sites and conservation laboratories.
+          </p>
+          <a href="pages/contact.html" class="btn btn-light">Open Enquiry Form</a>
+        </div>
+
+        <div class="enquiry-cards">
+          <div class="enquiry-box">
+            <h3>Academic &amp; Field Collaborations</h3>
+            <p>Institutional fellowships, artifact loan requests, and joint stratigraphic campaigns · research@heritagevault.org</p>
+          </div>
+          <div class="enquiry-box">
+            <h3>Guided Site &amp; Archive Visits</h3>
+            <p>Curated small-group tours led by site conservators · Tuesday–Sunday, 09:00–17:00 · visits@heritagevault.org</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       Editorial Footer
+       ===================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="index.html" class="brand-mark" style="color: #FFFDF9;">
+            <span class="brand-grid" style="color: #FFFDF9;" aria-hidden="true">
+              <span>HE</span><span>RI</span>
+              <span>VA</span><span>LT</span>
+            </span>
+            <span class="brand-wordmark">
+              <span class="brand-name">HeritageVault</span>
+              <span class="brand-sub" style="color: var(--text-on-dark-muted);">Archaeology &amp; Conservation</span>
+            </span>
+          </a>
+          <p class="footer-brand-desc">
+            Dedicated to archaeological discovery, non-invasive conservation, and open digital preservation of shared human heritage.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Organization</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="pages/about.html">About &amp; Mission</a></li>
+            <li><a href="pages/conservation.html">Conservation Lab</a></li>
+            <li><a href="pages/contact.html">Contact &amp; Visits</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Field &amp; Collections</h4>
+          <ul class="footer-links">
+            <li><a href="pages/heritage-sites.html">Heritage Sites</a></li>
+            <li><a href="pages/excavations.html">Ongoing Excavations</a></li>
+            <li><a href="pages/digital-archives.html">Digital Archives</a></li>
+            <li><a href="pages/publications.html">Research Publications</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Headquarters</h4>
+          <ul class="footer-links">
+            <li>Via della Conservazione 18, Rome</li>
+            <li>+39 06 555 0148</li>
+            <li>archive@heritagevault.org</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 HeritageVault Archaeological Research &amp; Heritage Preservation.</span>
+        <span>Open Heritage Charter · CC BY-NC-SA 4.0</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="src/scripts/main.js"></script>
+</body>
+</html>

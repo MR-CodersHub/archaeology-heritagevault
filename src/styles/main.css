@@ -1,0 +1,1257 @@
+/* ==========================================================================
+   HeritageVault — Archaeological Research & Heritage Preservation
+   Warm Editorial Design System
+   ========================================================================== */
+
+:root {
+  /* Warm Palette */
+  --bg-cream: #FAF6EF;
+  --bg-sand: #F3ECE0;
+  --bg-linen: #EAE0CE;
+  --bg-surface: #FFFDF9;
+  --bg-dark: #231B15;
+  --bg-dark-elevated: #2E241C;
+  --bg-terracotta-deep: #6D311C;
+
+  /* Warm Accents */
+  --accent-terracotta: #9E472A;
+  --accent-terracotta-hover: #83381F;
+  --accent-sienna: #BC5D38;
+  --accent-ochre: #C0853E;
+  --accent-gold-soft: #E5C89B;
+
+  /* Typography Colors */
+  --text-primary: #231B15;
+  --text-secondary: #5A4D41;
+  --text-muted: #847465;
+  --text-on-dark: #FAF6EF;
+  --text-on-dark-muted: #CBBFAC;
+
+  /* Borders & Shadows */
+  --border-hairline: rgba(35, 27, 21, 0.12);
+  --border-strong: rgba(35, 27, 21, 0.24);
+  --border-on-dark: rgba(250, 246, 239, 0.16);
+  --shadow-soft: 0 12px 32px rgba(35, 27, 21, 0.07);
+  --shadow-elevated: 0 20px 48px rgba(35, 27, 21, 0.12);
+
+  /* Typography Families */
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-mono: 'JetBrains Mono', 'Courier New', monospace;
+
+  /* Layout */
+  --container-max: 1360px;
+  --gutter: clamp(1.25rem, 3vw, 3rem);
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-pill: 999px;
+  --transition: 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Reset & Base */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-cream);
+  color: var(--text-primary);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* ==========================================================================
+   Top Navigation Bar (Matches Reference Header Architecture)
+   ========================================================================== */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: rgba(250, 246, 239, 0.94);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  height: 76px;
+}
+
+/* Stacked Architectural Brand Mark (Inspired by Reference Top-Left Logo) */
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-shrink: 0;
+}
+
+.brand-grid {
+  display: grid;
+  grid-template-columns: auto auto;
+  grid-template-rows: auto auto;
+  column-gap: 4px;
+  row-gap: 1px;
+  font-weight: 800;
+  font-size: 0.72rem;
+  line-height: 0.95;
+  letter-spacing: 0.04em;
+  color: var(--text-primary);
+  padding-right: 6px;
+  border-right: 1.5px solid var(--accent-terracotta);
+}
+
+.brand-grid span:nth-child(2),
+.brand-grid span:nth-child(4) {
+  color: var(--accent-terracotta);
+}
+
+.brand-wordmark {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.05;
+}
+
+.brand-name {
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.brand-sub {
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+/* Primary Nav */
+.primary-nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.9rem, 1.5vw, 1.75rem);
+}
+
+.nav-item {
+  position: relative;
+}
+
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--text-primary);
+  padding-block: 0.5rem;
+  transition: color var(--transition);
+  white-space: nowrap;
+}
+
+.nav-link:hover,
+.nav-link.is-active {
+  color: var(--accent-terracotta);
+}
+
+.nav-chevron {
+  width: 10px;
+  height: 10px;
+  transition: transform var(--transition);
+}
+
+.nav-item:hover .nav-chevron {
+  transform: rotate(180deg);
+}
+
+/* Dropdown Menu */
+.nav-dropdown {
+  position: absolute;
+  top: 100%;
+  left: -0.75rem;
+  min-width: 220px;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-elevated);
+  padding: 0.5rem;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(6px);
+  transition: opacity var(--transition), transform var(--transition), visibility var(--transition);
+  z-index: 120;
+}
+
+.nav-item:hover .nav-dropdown,
+.nav-item:focus-within .nav-dropdown {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.nav-dropdown a {
+  display: block;
+  padding: 0.55rem 0.75rem;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  border-radius: var(--radius-sm);
+  transition: background-color var(--transition), color var(--transition);
+}
+
+.nav-dropdown a:hover {
+  background-color: var(--bg-sand);
+  color: var(--accent-terracotta);
+}
+
+/* Right Controls: Language Switcher */
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+  flex-shrink: 0;
+}
+
+.lang-switcher {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+.lang-btn {
+  color: var(--text-muted);
+  transition: color var(--transition);
+}
+
+.lang-btn.is-active,
+.lang-btn:hover {
+  color: var(--accent-terracotta);
+}
+
+.mobile-menu-toggle {
+  display: none;
+  width: 38px;
+  height: 38px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-sm);
+}
+
+/* ==========================================================================
+   Hero Section (Reference Layout: Giant Display Wordmark + Full-Bleed Monument)
+   ========================================================================== */
+.hero {
+  position: relative;
+  background-color: var(--bg-cream);
+}
+
+.hero-title-band {
+  position: relative;
+  padding-top: clamp(1.75rem, 4vw, 3.25rem);
+  padding-bottom: clamp(0.6rem, 1.5vw, 1.25rem);
+  background-color: var(--bg-cream);
+  z-index: 2;
+}
+
+.hero-display-title {
+  font-size: clamp(2.8rem, 10.6vw, 9.6rem);
+  font-weight: 800;
+  line-height: 0.88;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--accent-terracotta);
+  user-select: none;
+  margin-bottom: -0.06em;
+}
+
+.hero-media-wrap {
+  position: relative;
+  width: 100%;
+  height: clamp(440px, 68vh, 720px);
+  overflow: hidden;
+  background-color: #3a2a1e;
+}
+
+.hero-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 42%;
+  filter: sepia(10%) saturate(108%) contrast(102%);
+  transform: scale(1.01);
+}
+
+.hero-photo-scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(35, 27, 21, 0.28) 0%, rgba(35, 27, 21, 0.08) 45%, rgba(35, 27, 21, 0.56) 100%),
+    linear-gradient(90deg, rgba(35, 27, 21, 0.25) 0%, rgba(35, 27, 21, 0) 55%);
+  pointer-events: none;
+}
+
+/* Circular Stamp Badge on Right Boundary (Matches Reference "BUY TICKETS" Badge) */
+.hero-stamp-badge {
+  position: absolute;
+  top: -54px;
+  right: clamp(1.5rem, 5vw, 4.5rem);
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  background-color: var(--bg-surface);
+  color: var(--accent-terracotta);
+  box-shadow: var(--shadow-elevated);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  transition: transform var(--transition), background-color var(--transition);
+}
+
+.hero-stamp-badge:hover {
+  transform: scale(1.06);
+  background-color: var(--bg-cream);
+}
+
+.stamp-ring {
+  width: 100%;
+  height: 100%;
+  animation: spinSlow 24s linear infinite;
+}
+
+.stamp-ring text {
+  font-family: var(--font-sans);
+  font-size: 9.2px;
+  font-weight: 700;
+  letter-spacing: 2.1px;
+  text-transform: uppercase;
+  fill: var(--accent-terracotta);
+}
+
+.stamp-arrow {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  color: var(--accent-terracotta);
+  transition: transform var(--transition);
+}
+
+.hero-stamp-badge:hover .stamp-arrow {
+  transform: translate(2px, -2px);
+}
+
+@keyframes spinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Editorial Italic Subtitle Overlaid on Upper-Right Sky (Matches Reference) */
+.hero-overlay-copy {
+  position: relative;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-block: clamp(2rem, 5vw, 3.75rem);
+  z-index: 5;
+}
+
+.hero-quote-block {
+  align-self: flex-end;
+  max-width: 470px;
+  margin-right: clamp(0rem, 4vw, 4.5rem);
+  text-align: left;
+}
+
+.hero-editorial-subtitle {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(1.2rem, 2vw, 1.55rem);
+  line-height: 1.38;
+  color: #FFFDF9;
+  text-shadow: 0 2px 14px rgba(24, 16, 10, 0.45);
+}
+
+.hero-cta-row {
+  margin-top: 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+}
+
+/* Bottom Row inside Hero: Follow Us (Left) + Monument Caption (Right) */
+.hero-bottom-bar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  color: #FFFDF9;
+}
+
+.follow-us {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.follow-label {
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: rgba(255, 253, 249, 0.88);
+}
+
+.social-icons {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.social-circle {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 253, 249, 0.55);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #FFFDF9;
+  transition: background-color var(--transition), border-color var(--transition), color var(--transition);
+}
+
+.social-circle:hover {
+  background-color: var(--bg-surface);
+  border-color: var(--bg-surface);
+  color: var(--accent-terracotta);
+}
+
+.hero-coordinates {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  color: rgba(255, 253, 249, 0.85);
+  background: rgba(35, 27, 21, 0.45);
+  backdrop-filter: blur(6px);
+  padding: 0.45rem 0.85rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(255, 253, 249, 0.2);
+}
+
+/* ==========================================================================
+   Buttons & Shared Section Elements
+   ========================================================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.8rem 1.45rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  border-radius: var(--radius-sm);
+  transition: all var(--transition);
+}
+
+.btn-primary {
+  background-color: var(--accent-terracotta);
+  color: #FFFDF9;
+}
+
+.btn-primary:hover {
+  background-color: var(--accent-terracotta-hover);
+  transform: translateY(-1px);
+}
+
+.btn-light {
+  background-color: rgba(255, 253, 249, 0.94);
+  color: var(--text-primary);
+}
+
+.btn-light:hover {
+  background-color: #FFFFFF;
+  transform: translateY(-1px);
+}
+
+.btn-outline {
+  border: 1px solid var(--border-strong);
+  color: var(--text-primary);
+}
+
+.btn-outline:hover {
+  border-color: var(--accent-terracotta);
+  color: var(--accent-terracotta);
+}
+
+.btn-outline-light {
+  border: 1px solid rgba(255, 253, 249, 0.55);
+  color: #FFFDF9;
+}
+
+.btn-outline-light:hover {
+  background-color: rgba(255, 253, 249, 0.12);
+  border-color: #FFFDF9;
+}
+
+.section {
+  padding-block: clamp(4rem, 7vw, 6.5rem);
+}
+
+.section-sand {
+  background-color: var(--bg-sand);
+}
+
+.section-linen {
+  background-color: var(--bg-linen);
+}
+
+.section-dark {
+  background-color: var(--bg-dark);
+  color: var(--text-on-dark);
+}
+
+.section-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-bottom: clamp(2rem, 4vw, 3.25rem);
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.section-dark .section-header {
+  border-bottom-color: var(--border-on-dark);
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent-terracotta);
+  margin-bottom: 0.65rem;
+}
+
+.section-dark .eyebrow {
+  color: var(--accent-gold-soft);
+}
+
+.section-title {
+  font-size: clamp(1.85rem, 3.4vw, 2.85rem);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+
+.section-lead {
+  max-width: 560px;
+  font-size: 1rem;
+  color: var(--text-secondary);
+}
+
+.section-dark .section-lead {
+  color: var(--text-on-dark-muted);
+}
+
+/* ==========================================================================
+   Section 1: Organization & Conservation Mission (About Preview)
+   ========================================================================== */
+.mission-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: start;
+}
+
+.mission-statement {
+  font-family: var(--font-serif);
+  font-size: clamp(1.55rem, 2.6vw, 2.2rem);
+  line-height: 1.35;
+  font-weight: 500;
+  color: var(--text-primary);
+  margin-bottom: 1.5rem;
+}
+
+.mission-statement em {
+  color: var(--accent-terracotta);
+  font-style: italic;
+}
+
+.mission-body {
+  color: var(--text-secondary);
+  margin-bottom: 1.75rem;
+  max-width: 62ch;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem;
+}
+
+.stat-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  padding: 1.5rem;
+  border-radius: var(--radius-sm);
+}
+
+.stat-value {
+  font-size: clamp(2rem, 3vw, 2.65rem);
+  font-weight: 800;
+  line-height: 1;
+  color: var(--accent-terracotta);
+  margin-bottom: 0.45rem;
+}
+
+.stat-label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.stat-meta {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  margin-top: 0.25rem;
+}
+
+/* ==========================================================================
+   Section 2: Heritage Sites Showcase
+   ========================================================================== */
+.sites-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.75rem;
+}
+
+.site-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.site-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-elevated);
+}
+
+.site-media {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background-color: var(--bg-linen);
+}
+
+.site-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.site-card:hover .site-media img {
+  transform: scale(1.05);
+}
+
+.site-badge {
+  position: absolute;
+  top: 0.85rem;
+  left: 0.85rem;
+  background-color: rgba(35, 27, 21, 0.82);
+  color: #FFFDF9;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.3rem 0.65rem;
+  border-radius: var(--radius-sm);
+}
+
+.site-body {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.site-meta {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--accent-terracotta);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 0.45rem;
+}
+
+.site-title {
+  font-size: 1.22rem;
+  font-weight: 700;
+  margin-bottom: 0.6rem;
+}
+
+.site-desc {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  margin-bottom: 1.25rem;
+  flex: 1;
+}
+
+.site-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-terracotta);
+}
+
+/* ==========================================================================
+   Section 3: Ongoing Excavations & Field Research
+   ========================================================================== */
+.excavation-layout {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: clamp(2rem, 4vw, 3.5rem);
+  align-items: center;
+}
+
+.excavation-feature-img {
+  position: relative;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  aspect-ratio: 16 / 11;
+  box-shadow: var(--shadow-soft);
+}
+
+.excavation-feature-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.excavation-caption {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 1.25rem 1.5rem;
+  background: linear-gradient(180deg, transparent 0%, rgba(35, 27, 21, 0.85) 100%);
+  color: #FFFDF9;
+  font-size: 0.82rem;
+}
+
+.dispatch-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.dispatch-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-left: 3px solid var(--accent-terracotta);
+  padding: 1.25rem 1.4rem;
+  border-radius: var(--radius-sm);
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.dispatch-card:hover {
+  transform: translateX(4px);
+  box-shadow: var(--shadow-soft);
+}
+
+.dispatch-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.4rem;
+}
+
+.dispatch-code {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--accent-terracotta);
+  font-weight: 600;
+}
+
+.dispatch-status {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.2rem 0.55rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--bg-sand);
+  color: var(--text-primary);
+}
+
+.dispatch-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin-bottom: 0.35rem;
+}
+
+.dispatch-desc {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+}
+
+/* ==========================================================================
+   Section 4: Digital Archives (Filterable Preview Strip)
+   ========================================================================== */
+.archive-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-bottom: 2rem;
+}
+
+.filter-pill {
+  padding: 0.5rem 1.05rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border: 1px solid var(--border-on-dark);
+  color: var(--text-on-dark-muted);
+  transition: all var(--transition);
+}
+
+.filter-pill:hover,
+.filter-pill.is-active {
+  background-color: var(--accent-ochre);
+  border-color: var(--accent-ochre);
+  color: var(--bg-dark);
+}
+
+.archive-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.25rem;
+}
+
+.archive-card {
+  background-color: var(--bg-dark-elevated);
+  border: 1px solid var(--border-on-dark);
+  border-radius: var(--radius-sm);
+  padding: 1.35rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: border-color var(--transition), transform var(--transition);
+}
+
+.archive-card:hover {
+  border-color: var(--accent-gold-soft);
+  transform: translateY(-3px);
+}
+
+.archive-card.is-hidden {
+  display: none;
+}
+
+.archive-id {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--accent-gold-soft);
+  margin-bottom: 0.65rem;
+}
+
+.archive-type {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-on-dark-muted);
+  margin-bottom: 0.35rem;
+}
+
+.archive-name {
+  font-family: var(--font-serif);
+  font-size: 1.32rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: #FFFDF9;
+  margin-bottom: 0.65rem;
+}
+
+.archive-summary {
+  font-size: 0.85rem;
+  color: var(--text-on-dark-muted);
+  margin-bottom: 1.15rem;
+}
+
+.archive-meta-row {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: rgba(250, 246, 239, 0.55);
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--border-on-dark);
+}
+
+/* ==========================================================================
+   Section 5: Conservation & Research Publications
+   ========================================================================== */
+.conservation-split {
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: center;
+}
+
+.conservation-image {
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  box-shadow: var(--shadow-soft);
+}
+
+.conservation-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.pillar-list {
+  display: grid;
+  gap: 1.1rem;
+  margin-top: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.pillar-item {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+}
+
+.pillar-num {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--accent-terracotta);
+  padding-top: 0.15rem;
+}
+
+.pillar-item h3 {
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 0.2rem;
+}
+
+.pillar-item p {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+}
+
+/* Publications Table-like Editorial List */
+.pub-list {
+  border-top: 1px solid var(--border-hairline);
+}
+
+.pub-row {
+  display: grid;
+  grid-template-columns: 90px 1fr auto;
+  gap: 1.5rem;
+  align-items: center;
+  padding-block: 1.35rem;
+  border-bottom: 1px solid var(--border-hairline);
+  transition: background-color var(--transition);
+}
+
+.pub-row:hover {
+  background-color: rgba(192, 133, 62, 0.06);
+}
+
+.pub-year {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--accent-terracotta);
+}
+
+.pub-title {
+  font-family: var(--font-serif);
+  font-size: 1.32rem;
+  font-weight: 600;
+  line-height: 1.25;
+  margin-bottom: 0.2rem;
+}
+
+.pub-authors {
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+}
+
+/* ==========================================================================
+   Section 6: Contact & Guided-Visit / Research Collaboration CTA
+   ========================================================================== */
+.cta-band {
+  background: linear-gradient(135deg, var(--bg-terracotta-deep) 0%, #4E2213 100%);
+  color: #FFFDF9;
+  padding-block: clamp(3.5rem, 6vw, 5.5rem);
+}
+
+.cta-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: clamp(2rem, 4vw, 4rem);
+  align-items: center;
+}
+
+.cta-title {
+  font-size: clamp(1.9rem, 3.4vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.15;
+  margin-bottom: 0.85rem;
+}
+
+.cta-text {
+  color: rgba(255, 253, 249, 0.84);
+  max-width: 54ch;
+  margin-bottom: 1.75rem;
+}
+
+.enquiry-cards {
+  display: grid;
+  gap: 1rem;
+}
+
+.enquiry-box {
+  background-color: rgba(255, 253, 249, 0.08);
+  border: 1px solid rgba(255, 253, 249, 0.18);
+  border-radius: var(--radius-sm);
+  padding: 1.25rem 1.4rem;
+}
+
+.enquiry-box h3 {
+  font-size: 0.95rem;
+  font-weight: 700;
+  margin-bottom: 0.3rem;
+}
+
+.enquiry-box p {
+  font-size: 0.84rem;
+  color: rgba(255, 253, 249, 0.78);
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+.site-footer {
+  background-color: var(--bg-dark);
+  color: var(--text-on-dark-muted);
+  padding-top: 4rem;
+  padding-bottom: 2rem;
+  border-top: 1px solid var(--border-on-dark);
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.4fr repeat(3, 1fr);
+  gap: 2.5rem;
+  padding-bottom: 3rem;
+  border-bottom: 1px solid var(--border-on-dark);
+}
+
+.footer-brand-desc {
+  font-size: 0.86rem;
+  max-width: 34ch;
+  margin-top: 0.85rem;
+}
+
+.footer-col h4 {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #FFFDF9;
+  margin-bottom: 1rem;
+}
+
+.footer-links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  font-size: 0.86rem;
+}
+
+.footer-links a:hover {
+  color: var(--accent-gold-soft);
+}
+
+.footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 1.5rem;
+  font-size: 0.78rem;
+}
+
+/* ==========================================================================
+   Responsive Breakpoints
+   ========================================================================== */
+@media (max-width: 1100px) {
+  .primary-nav {
+    display: none;
+    position: absolute;
+    top: 76px;
+    left: 0;
+    right: 0;
+    background-color: var(--bg-cream);
+    border-bottom: 1px solid var(--border-hairline);
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 1.25rem var(--gutter);
+    gap: 0.5rem;
+    box-shadow: var(--shadow-elevated);
+  }
+
+  .primary-nav.is-open {
+    display: flex;
+  }
+
+  .nav-dropdown {
+    position: static;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    box-shadow: none;
+    border: none;
+    background: transparent;
+    padding: 0 0 0 1rem;
+  }
+
+  .mobile-menu-toggle {
+    display: inline-flex;
+  }
+
+  .sites-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .archive-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 860px) {
+  .mission-grid,
+  .excavation-layout,
+  .conservation-split,
+  .cta-grid,
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-stamp-badge {
+    width: 88px;
+    height: 88px;
+    top: -44px;
+    right: 1.25rem;
+  }
+
+  .hero-quote-block {
+    margin-right: 0;
+    margin-top: 1.75rem;
+  }
+
+  .pub-row {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .sites-grid,
+  .archive-grid,
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .section-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .hero-bottom-bar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
